@@ -5,6 +5,8 @@ on: [push]
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
     steps:
       - uses: actions/checkout@v4
       - name: Set up JDK 17
@@ -24,7 +26,7 @@ jobs:
       - name: Verify local.properties
         run: cat local.properties
       - name: Build with Gradle
-        run: ./gradlew assembleDebug --no-daemon -Dorg.gradle.jvmargs="-Xmx1536m -XX:MaxMetaspaceSize=512m" --info
+        run: ./gradlew assembleDebug --no-daemon -Dorg.gradle.jvmargs="-Xmx1536m -XX:MaxMetaspaceSize=512m" --stacktrace
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
