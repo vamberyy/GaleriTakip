@@ -1,7 +1,7 @@
 plugins {
     id 'com.android.application'
     id 'org.jetbrains.kotlin.android'
-    id 'kotlin-kapt'
+    id 'com.google.devtools.ksp'
     id 'androidx.navigation.safeargs.kotlin'
 }
 
@@ -37,11 +37,11 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.7.0'
     implementation 'com.google.android.material:material:1.12.0'
 
-    // Room Database
+    // Room Database - using KSP (Kotlin Symbol Processing) for Kotlin 2.0 compatibility
     def room_version = "2.6.1"
     implementation "androidx.room:room-runtime:$room_version"
     implementation "androidx.room:room-ktx:$room_version"
-    kapt "androidx.room:room-compiler:$room_version"
+    ksp "androidx.room:room-compiler:$room_version"
 
     // ViewModel & LiveData
     def lifecycle_version = "2.8.0"
@@ -57,9 +57,6 @@ dependencies {
     implementation "androidx.navigation:navigation-fragment-ktx:$nav_version"
     implementation "androidx.navigation:navigation-ui-ktx:$nav_version"
 
-    // Material Date Picker
-    implementation 'com.google.android.material:material:1.12.0'
-
     // Image Picker (Activity Result API)
     implementation 'androidx.activity:activity-ktx:1.9.3'
 
@@ -74,5 +71,5 @@ dependencies {
 
     // Glide (Image Loading)
     implementation 'com.github.bumptech.glide:glide:4.16.0'
-    kapt 'com.github.bumptech.glide:compiler:4.16.0'
+    ksp 'com.github.bumptech.glide:compiler:4.16.0'
 }
