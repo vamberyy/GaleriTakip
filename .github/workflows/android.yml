@@ -12,6 +12,13 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          api-level: 33
+          ndk-version: r26d
+      - name: Verify gradle.properties
+        run: cat gradle.properties
       - name: Build with Gradle
         run: ./gradlew assembleDebug --no-daemon -Dorg.gradle.jvmargs="-Xmx1536m -XX:MaxMetaspaceSize=512m"
       - name: Upload APK
