@@ -14,8 +14,13 @@ jobs:
           distribution: 'temurin'
       - name: Verify gradle.properties
         run: cat gradle.properties
+      - name: Check Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls -la $ANDROID_HOME/platforms/ 2>/dev/null || echo "No platforms dir"
+          ls -la $ANDROID_HOME/build-tools/ 2>/dev/null || echo "No build-tools dir"
       - name: Build with Gradle
-        run: ./gradlew assembleDebug --no-daemon -Dorg.gradle.jvmargs="-Xmx1536m -XX:MaxMetaspaceSize=512m"
+        run: ./gradlew assembleDebug --no-daemon -Dorg.gradle.jvmargs="-Xmx1536m -XX:MaxMetaspaceSize=512m" --info
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
