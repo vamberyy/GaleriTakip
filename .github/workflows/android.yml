@@ -19,6 +19,10 @@ jobs:
           echo "ANDROID_HOME=$ANDROID_HOME"
           ls -la $ANDROID_HOME/platforms/ 2>/dev/null || echo "No platforms dir"
           ls -la $ANDROID_HOME/build-tools/ 2>/dev/null || echo "No build-tools dir"
+      - name: Create local.properties
+        run: echo "sdk.dir=$ANDROID_HOME" > local.properties
+      - name: Verify local.properties
+        run: cat local.properties
       - name: Build with Gradle
         run: ./gradlew assembleDebug --no-daemon -Dorg.gradle.jvmargs="-Xmx1536m -XX:MaxMetaspaceSize=512m" --info
       - name: Upload APK
