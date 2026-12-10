@@ -55,4 +55,7 @@ interface AracDao {
 
     @Query("SELECT AVG(satisFiyati - alisFiyati) FROM araclar WHERE satisTarihi IS NOT NULL")
     suspend fun getOrtalamaKar(): Double?
+
+    @Query("SELECT SUM(satisFiyati) FROM araclar WHERE satisTarihi IS NOT NULL")
+    suspend fun getToplamSatis(): Double?
 }

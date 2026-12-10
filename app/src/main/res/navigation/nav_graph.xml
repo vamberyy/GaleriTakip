@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/listeFragment">
+
+    <fragment
+        android:id="@+id/listeFragment"
+        android:name="com.galeritakip.ui.fragments.ListeFragment"
+        android:label="Araç Listesi"
+        tools:layout="@layout/fragment_liste">
+        <action
+            android:id="@+id/action_liste_to_form"
+            app:destination="@id/formFragment" />
+        <action
+            android:id="@+id/action_liste_to_istatistik"
+            app:destination="@id/istatistikFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/formFragment"
+        android:name="com.galeritakip.ui.fragments.FormFragment"
+        android:label="@string/form_title_yeni"
+        tools:layout="@layout/fragment_form">
+        <argument
+            android:name="aracId"
+            android:defaultValue="-1"
+            app:argType="long" />
+        <action
+            android:id="@+id/action_form_to_liste"
+            app:destination="@id/listeFragment"
+            app:popUpTo="@id/listeFragment"
+            app:popUpToInclusive="false" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/istatistikFragment"
+        android:name="com.galeritakip.ui.fragments.IstatistikFragment"
+        android:label="İstatistikler"
+        tools:layout="@layout/fragment_istatistik">
+        <action
+            android:id="@+id/action_istatistik_to_liste"
+            app:destination="@id/listeFragment"
+            app:popUpTo="@id/listeFragment"
+            app:popUpToInclusive="false" />
+    </fragment>
+</navigation>

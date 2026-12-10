@@ -72,6 +72,8 @@ class AracViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun getById(id: Long) = repository.getById(id)
+
     fun refreshIstatistikler() {
         launch(Dispatchers.IO) {
             val envanterSayisi = repository.getEnvanterSayisi()

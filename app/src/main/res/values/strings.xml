@@ -1,4 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Galeri Takip</string>
+
+    <!-- Form -->
+    <string name="form_title_yeni">Yeni Araç Ekle</string>
+    <string name="form_title_duzenle">Araç Düzenle</string>
+    <string name="foto_aciklama">Araç fotoğrafı</string>
+    <string name="foto_sec">Fotoğraf Seç</string>
+    <string name="foto_sil">Fotoğrafı Sil</string>
+    <string name="marka">Marka</string>
+    <string name="model">Model</string>
+    <string name="yil">Yıl</string>
+    <string name="alici_satici">Alıcı / Satıcı</string>
+    <string name="alis_tarihi">Alış Tarihi</string>
+    <string name="satis_tarihi">Satış Tarihi</string>
+    <string name="hala_envanterde">Hala envanterde (satılmadı)</string>
+    <string name="alis_fiyati">Alış Fiyatı</string>
+    <string name="satis_fiyati">Satış Fiyatı</string>
+    <string name="fiyat_ornek">Örn: 150000 veya 150000.50</string>
+    <string name="notlar">Notlar</string>
+    <string name="kaydet">Kaydet</string>
+    <string name="iptal">İptal</string>
+    <string name="sil">Sil</string>
+
+    <!-- Liste -->
+    <string name="liste_bos">Henüz araç eklenmemiş\n\"+\" butonuyla ekleyin</string>
+    <string name="arama_hint">Araç ara (marka, model, kişi)...</string>
+    <string name="filtre_hepsi">Hepsi</string>
+    <string name="filtre_envanter">Envanterde</string>
+    <string name="filtre_satilan">Satılanlar</string>
+
+    <!-- Detay -->
+    <string name="kar">Kar</string>
+    <string name="zarar">Zarar</string>
+    <string name="kar_zarar_yuzde">%s%%</string>
+
+    <!-- İstatistik -->
+    <string name="istatistik_envanter_sayisi">Envanterdeki Araç</string>
+    <string name="istatistik_satilan_sayisi">Satılan Araç</string>
+    <string name="istatistik_toplam_maliyet">Envanter Maliyeti</string>
+    <string name="istatistik_toplam_kar">Toplam Kar/Zarar</string>
+    <string name="istatistik_ortalama_kar">Ortalama Kar</string>
+
+    <!-- Mesajlar -->
+    <string name="msg_kaydedildi">Araç kaydedildi</string>
+    <string name="msg_guncellendi">Araç güncellendi</string>
+    <string name="msg_silindi">Araç silindi</string>
+    <string name="msg_hata_olustu">Hata oluştu: %s</string>
+    <string name="msg_alanlari_doldurun">Lütfen zorunlu alanları doldurun</string>
+    <string name="msg_sil_emin_misiniz">Bu aracı silmek istediğinizden emin misiniz?</string>
+    <string name="evet">Evet</string>
+    <string name="hayir">Hayır</string>
 </resources>
