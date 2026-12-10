@@ -37,8 +37,8 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.7.0'
     implementation 'com.google.android.material:material:1.12.0'
 
-    // Room Database - Room 2.6.1 with Kotlin 2.0 (KAPT annotation processor fix)
-    def room_version = "2.6.1"
+    // Room Database - Room 2.7.0-beta01 has Kotlin 2.0 support
+    def room_version = "2.7.0-beta01"
     implementation "androidx.room:room-runtime:$room_version"
     implementation "androidx.room:room-ktx:$room_version"
     kapt "androidx.room:room-compiler:$room_version"
@@ -72,21 +72,4 @@ dependencies {
     // Glide (Image Loading) - uses KAPT
     implementation 'com.github.bumptech.glide:glide:4.16.0'
     kapt 'com.github.bumptech.glide:compiler:4.16.0'
-}
-
-// KAPT configuration for Kotlin 2.0 compatibility
-kapt {
-    correctErrorTypes = true
-    // Allow references to generated code
-    useBuildCache = true
-}
-
-// Kotlin 2.0 compiler options for Room
-tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
-    kotlinOptions {
-        freeCompilerArgs += [
-            "-Xopt-in=kotlin.RequiresOptIn",
-            "-Xjvm-default=all"
-        ]
-    }
 }
