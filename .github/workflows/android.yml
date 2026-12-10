@@ -25,23 +25,14 @@ jobs:
         run: echo "sdk.dir=$ANDROID_HOME" > local.properties
       - name: Verify local.properties
         run: cat local.properties
-      - name: Build with Gradle (capture output)
-        run: |
-          ./gradlew assembleDebug --no-daemon -Dorg.gradle.jvmargs="-Xmx1536m -XX:MaxMetaspaceSize=512m" --stacktrace 2>&1 | tee build.log
-        continue-on-error: true
-      - name: Print build log
-        if: always()
-        run: cat build.log
+      - name: Build with Gradle
+        run: ./gradlew assembleDebug --no-daemon -Dorg.gradle.jvmargs="-Xmx1536m -XX:MaxMetaspaceSize=512m" --stacktrace
       - name: Find APK
-        if: always()
         run: |
           find . -name "*.apk" -type f 2>/dev/null
           ls -la app/build/outputs/apk/debug/ 2>/dev/null || echo "No debug dir"
       - name: Upload APK
-        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: app-debug
-          path: |
-            app/build/outputs/apk/debug/*.apk
-            app/build/outputs/apk/**/*.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
