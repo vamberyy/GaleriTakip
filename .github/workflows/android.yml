@@ -12,10 +12,6 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v2
-        with:
-          api-level: 33
       - name: Verify gradle.properties
         run: cat gradle.properties
       - name: Build with Gradle
