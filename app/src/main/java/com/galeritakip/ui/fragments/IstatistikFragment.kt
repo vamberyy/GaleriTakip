@@ -111,7 +111,7 @@ class IstatistikFragment : Fragment() {
         binding.tvDetayNetKar.text = numberFormat.format(netKar)
         binding.tvDetayNetKar.setTextColor(netKarColor)
 
-        binding.tvDetayROI.text = String.format(Locale.getDefault(), "%%.1f", roi)
+        binding.tvDetayROI.text = String.format(Locale.getDefault(), "%%.1f%%", roi)
         binding.tvDetayROI.setTextColor(if (roi >= 0) requireContext().getColor(android.R.color.holo_green_dark)
         else requireContext().getColor(android.R.color.holo_red_dark))
     }
