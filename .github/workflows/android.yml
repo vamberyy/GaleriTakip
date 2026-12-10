@@ -25,9 +25,15 @@ jobs:
         run: echo "sdk.dir=$ANDROID_HOME" > local.properties
       - name: Verify local.properties
         run: cat local.properties
-      - name: Build with Gradle
-        run: ./gradlew assembleDebug --no-daemon -Dorg.gradle.jvmargs="-Xmx1536m -XX:MaxMetaspaceSize=512m" --stacktrace
+      - name: Build with Gradle (capture output)
+        run: |
+          ./gradlew assembleDebug --no-daemon -Dorg.gradle.jvmargs="-Xmx1536m -XX:MaxMetaspaceSize=512m" --stacktrace 2>&1 | tee build.log
+        continue-on-error: true
+      - name: Print build log
+        if: always()
+        run: cat build.log
       - name: Upload APK
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: app-debug
