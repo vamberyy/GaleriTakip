@@ -76,18 +76,3 @@ dependencies {
     implementation 'com.github.bumptech.glide:glide:4.16.0'
     kapt 'com.github.bumptech.glide:compiler:4.16.0'
 }
-
-// KAPT options for Room (Kotlin 2.0 compatibility)
-kapt {
-    correctErrorTypes = true
-}
-
-tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
-    kotlinOptions {
-        freeCompilerArgs += [
-            "-Xopt-in=kotlin.RequiresOptIn",
-            "-P room:incremental=true",
-            "-P room:schemaLocation=schemas"
-        ]
-    }
-}
